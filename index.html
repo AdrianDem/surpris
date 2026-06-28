@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hacknet OS v1.0.6</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-screen">
+        <div class="login-box">
+            <div class="login-title">HACKNET SYSTEM AUTH</div>
+            <div class="login-field">
+                <label>USER:</label>
+                <input type="text" id="login-username" autocomplete="off" placeholder="Введите имя пользователя...">
+            </div>
+            <div class="login-field">
+                <label>PASSWORD:</label>
+                <input type="password" id="login-password" placeholder="••••••••">
+            </div>
+            <div id="login-error"></div>
+            <button class="login-btn" onclick="handleLogin()">Войти в систему</button>
+        </div>
+    </div>
+
+    <div id="dev-panel">
+        <div class="dev-mode-title">⚙️ РЕЖИМ РАЗРАБОТЧИКА: Симуляция времени ивента (Июль 2026)</div>
+        <div class="dev-controls">
+            <label><input type="checkbox" id="bypass-time" onchange="renderEmails()"> Игнорировать ограничения по датам (Для тестов)</label>
+            <button class="btn-reset" onclick="resetGameProgres()">Сбросить прогресс</button>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">HACKNET // VIRTUAL TERMINAL</div>
+        <div class="status local" id="node-status">CONNECTED: LOCALHOST</div>
+    </header>
+
+    <main>
+        <div id="mail-client">
+            <div class="panel-title">МЕНЕДЖЕР ЗАДАЧ (EMAIL)</div>
+            <ul id="email-list"></ul>
+            <div id="email-body-wrapper">
+                <div id="email-content">Выберите письмо для чтения тех-задания...</div>
+                <div id="email-reply-panel">
+                    <input type="text" id="email-reply-input" placeholder="Введите пароль или фразу ответа...">
+                    <button id="email-reply-btn" onclick="submitEmailReply()">ОТПРАВИТЬ</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="terminal">
+            <div class="panel-title">КОНСОЛЬ УПРАВЛЕНИЯ</div>
+            <div id="terminal-output"></div>
+            <div class="cmd-input-container">
+                <span id="term-prompt">localhost@root:~#</span>
+                <input type="text" id="cmd-field" autocomplete="off" placeholder="(help для справки)">
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

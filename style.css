@@ -1,0 +1,64 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Courier New', Courier, monospace; }
+body { background-color: #05070a; color: #00ff66; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+
+/* === ЭКРАН АВТОРИЗАЦИИ === */
+#login-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #05070a; z-index: 9999; display: flex; justify-content: center; align-items: center; }
+.login-box { border: 1px solid #1a2332; background: #0c1017; padding: 40px; width: 400px; box-shadow: 0 0 25px rgba(0, 136, 255, 0.15); display: flex; flex-direction: column; gap: 20px; }
+.login-title { color: #00ff66; text-align: center; font-size: 16px; font-weight: bold; letter-spacing: 2px; margin-bottom: 10px; }
+.login-field { display: flex; flex-direction: column; gap: 8px; }
+.login-field label { font-size: 12px; color: #0088ff; font-weight: bold; }
+.login-field input { background: #040609; border: 1px solid #1a2332; color: #00ff66; padding: 12px; font-family: inherit; font-size: 14px; outline: none; }
+.login-btn { background: #0088ff; border: none; padding: 12px; color: #fff; font-weight: bold; cursor: pointer; font-family: inherit; font-size: 14px; text-transform: uppercase; transition: background 0.2s; }
+.login-btn:hover { background: #0066cc; }
+#login-error { color: #ff3333; font-size: 12px; text-align: center; min-height: 15px; }
+
+/* === ВЕРХНЯЯ ПАНЕЛЬ РАЗРАБОТЧИКА === */
+#dev-panel { background: #161a22; padding: 6px 15px; display: none; justify-content: space-between; align-items: center; color: #fff; font-size: 12px; border-bottom: 1px solid #2d3748; }
+.dev-mode-title { display: flex; align-items: center; gap: 6px; color: #cbd5e1; }
+.dev-controls { display: flex; align-items: center; gap: 15px; }
+.dev-controls label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.btn-reset { background: #00ff66; color: #000; border: none; padding: 4px 10px; font-weight: bold; cursor: pointer; font-family: inherit; font-size: 11px; text-transform: uppercase; }
+
+/* === ШАПКА СИСТЕМЫ === */
+header { background: #0c1017; padding: 12px 20px; border-bottom: 1px solid #1a2332; display: flex; justify-content: space-between; align-items: center; }
+.logo { font-weight: bold; font-size: 16px; color: #0088ff; letter-spacing: 2px; }
+.status { font-size: 13px; font-weight: bold; }
+.status.local { color: #00ff66; }
+.status.remote { color: #ff3333; }
+
+/* === ОСНОВНОЙ ИНТЕРФЕЙС === */
+main { display: flex; flex: 1; height: calc(100vh - 80px); }
+
+/* Почтовый клиент */
+#mail-client { width: 35%; border-right: 1px solid #1a2332; display: flex; flex-direction: column; background: #080d14; }
+.panel-title { background: #121924; padding: 10px 15px; font-size: 13px; font-weight: bold; border-bottom: 1px solid #1a2332; color: #0088ff; letter-spacing: 1px; }
+#email-list { flex: 1; overflow-y: auto; list-style: none; }
+.email-item { padding: 15px; border-bottom: 1px solid #1a2332; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
+.email-item .email-sender { font-size: 14px; font-weight: bold; }
+.email-item .email-sender .status-tag { font-size: 11px; margin-left: 5px; font-weight: bold; }
+.email-item .email-title { font-size: 13px; color: #cbd5e1; }
+.email-item .email-date { font-size: 11px; color: #475569; margin-top: 2px; }
+.email-item.active { background: #111924; border-left: 4px solid #0088ff; }
+.email-item.completed { opacity: 0.6; }
+
+#email-body-wrapper { height: 45%; border-top: 1px solid #1a2332; display: flex; flex-direction: column; background: #0a0f18; }
+#email-content { flex: 1; padding: 15px; overflow-y: auto; color: #cbd5e1; font-size: 13px; line-height: 1.6; white-space: pre-line; }
+#email-reply-panel { padding: 12px; border-top: 1px solid #1a2332; background: #080d14; display: none; gap: 10px; align-items: center; }
+#email-reply-input { flex: 1; background: #040609; border: 1px solid #1a2332; color: #fff; padding: 10px; font-family: inherit; font-size: 13px; outline: none; }
+#email-reply-btn { background: #0088ff; color: #fff; border: none; padding: 10px 20px; font-weight: bold; cursor: pointer; font-family: inherit; font-size: 13px; }
+
+/* Терминал */
+#terminal { width: 65%; display: flex; flex-direction: column; background: #040609; padding: 15px; position: relative; }
+#terminal-output { flex: 1; overflow-y: auto; font-size: 14px; line-height: 1.5; color: #00ff66; padding-right: 5px; }
+.terminal-line { margin-bottom: 6px; white-space: pre-wrap; }
+.cmd-input-container { display: flex; align-items: center; border-top: 1px solid #1a2332; padding-top: 10px; margin-top: 5px; }
+#term-prompt { font-weight: bold; color: #0088ff; margin-right: 8px; white-space: nowrap; }
+#cmd-field { flex: 1; background: transparent; border: none; color: #fff; font-size: 14px; outline: none; font-family: inherit; }
+
+/* Стилизация вывода команд */
+.msg-system { color: #ff3333; }
+.msg-success { color: #00ff66; }
+.msg-info { color: #0088ff; }
+.msg-gray { color: #475569; }
+.fs-dir { color: #0088ff; font-weight: bold; }
+.fs-file { color: #00ff66; }
